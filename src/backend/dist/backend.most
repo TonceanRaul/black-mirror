@@ -1,0 +1,55 @@
+// Version: 1.0.0
+type AppointmentId__542139891 = AppointmentId__729317175;
+type AppointmentId__729317175 = Nat;
+type AppointmentStatus__735869309 = {#active; #cancelled};
+type Appointment__967943875 =
+  {
+    barberId : BarberId__1006558500;
+    createdAt : Timestamp__993734987;
+    customerContact : Text;
+    customerName : Text;
+    date : Text;
+    hour : Text;
+    id : AppointmentId__542139891;
+    serviceId : ServiceId__799657120;
+    status : AppointmentStatus__735869309
+  };
+type BarberId__1006558500 = BarberId__578820408;
+type BarberId__578820408 = Nat;
+type Barber__565657897 =
+  {bio : Text; id : BarberId__1006558500; name : Text; specialty : Text};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type ServiceId__271116140 = Nat;
+type ServiceId__799657120 = ServiceId__271116140;
+type Service__453707103 =
+  {
+    durationMinutes : Nat;
+    id : ServiceId__799657120;
+    name : Text;
+    price : Nat
+  };
+type Timestamp__301639476 = Int;
+type Timestamp__993734987 = Timestamp__301639476;
+actor {
+  stable appointments :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Appointment__967943875]];
+      var elementIndex : Nat__490723111
+    };
+  stable barbers :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Barber__565657897]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextAppointmentId : {var value : Nat};
+  stable var nextAppointmentIdValue : Nat;
+  stable services :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Service__453707103]];
+      var elementIndex : Nat__490723111
+    }
+};

@@ -1,0 +1,20 @@
+{
+  "overview": "Black Mirror is a barbershop website featuring a gallery of work, staff profiles, and an online appointment booking system with real-time conflict detection to prevent double-bookings.",
+  "features": [
+    "Photo gallery with lightbox and category filters",
+    "4 barber profiles with specialties",
+    "Multi-step appointment booking flow",
+    "Real-time slot availability and conflict prevention",
+    "Service menu with pricing and durations",
+    "Appointment management with cancellation"
+  ],
+  "category": "business-booking",
+  "tags": [
+    "barbershop",
+    "booking",
+    "appointments",
+    "gallery",
+    "scheduling"
+  ],
+  "last_updated": "2026-04-10T17:59:38.822Z"
+}

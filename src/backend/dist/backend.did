@@ -1,0 +1,65 @@
+type Timestamp = int;
+type ServiceId = nat;
+type Service = 
+ record {
+   durationMinutes: nat;
+   id: ServiceId;
+   name: text;
+   price: nat;
+ };
+type CancelResult = 
+ variant {
+   notFound: text;
+   ok;
+ };
+type BookResult = 
+ variant {
+   conflict: text;
+   invalidBarber: text;
+   invalidService: text;
+   ok: Appointment;
+ };
+type BookRequest = 
+ record {
+   barberId: BarberId;
+   customerContact: text;
+   customerName: text;
+   date: text;
+   hour: text;
+   serviceId: ServiceId;
+ };
+type BarberId = nat;
+type Barber = 
+ record {
+   bio: text;
+   id: BarberId;
+   name: text;
+   specialty: text;
+ };
+type AppointmentStatus = 
+ variant {
+   active;
+   cancelled;
+ };
+type AppointmentId = nat;
+type Appointment = 
+ record {
+   barberId: BarberId;
+   createdAt: Timestamp;
+   customerContact: text;
+   customerName: text;
+   date: text;
+   hour: text;
+   id: AppointmentId;
+   serviceId: ServiceId;
+   status: AppointmentStatus;
+ };
+service : {
+  bookAppointment: (req: BookRequest) -> (BookResult);
+  cancelAppointment: (id: AppointmentId) -> (CancelResult);
+  getAppointmentsByCustomer: (customerContact: text) ->
+   (vec Appointment) query;
+  getAvailableSlots: (barberId: BarberId, date: text) -> (vec text) query;
+  getBarbers: () -> (vec Barber) query;
+  getServices: () -> (vec Service) query;
+}
